@@ -1,0 +1,26 @@
+<h1>Rendez-vous de {{ patient.first_name }} {{ patient.last_name }} ({{ patient.username }})</h1>
+<p>CIN : {{ patient.national_id }} - Tél : {{ patient.phone }}</p>
+
+<h2>Liste des rendez-vous</h2>
+<ul>
+    {% for rdv in rendez_vous %}
+    <li>
+        {{ rdv.appointment_date|date:"d/m/Y H:i" }}
+        - Dr. {{ rdv.doctor.first_name }} {{ rdv.doctor.last_name }} ({{ rdv.doctor.username }})
+        - {{ rdv.get_status_display }}
+        ({{ rdv.duration_minutes }} min)
+        : {{ rdv.reason }}
+        {% if rdv.prescription %} - <a href="{{ rdv.prescription.url }}">Ordonnance (PDF)</a>{% endif %}
+        {% if rdv.status == 'pending' %}
+            <a href="{% url 'Update' rdv.pk %}"><button type="button">Update</button></a>
+        {% else %}
+            <button type="button" disabled title="Seuls les rendez-vous en attente sont modifiables">Update</button>
+        {% endif %}
+        <a href="{% url 'Delete' rdv.pk %}"><button type="button">Delete</button></a>
+    </li>
+    {% empty %}
+    <li>Aucun rendez-vous pour ce patient.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'listepatients' %}">Retour à la liste des patients</a>

@@ -1,0 +1,20 @@
+{% if user.is_authenticated %}
+<div>
+    Connecté en tant que {{ user.username }}
+    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Se déconnecter</button>
+    </form>
+</div>
+{% endif %}
+
+<h1>Liste des patients</h1>
+<ul>
+    {% for p in patients %}
+    <li>{{p.username}} - CIN : {{p.national_id}} - Tél : {{p.phone}} - Né(e) le : {{p.birth_date}}
+        - <a href="{% url 'listeRendezvous' p.id %}">Voir ses rendez-vous</a>
+    </li>
+    {% empty %}
+    <li>Aucun patient pour le moment.</li>
+    {% endfor %}
+</ul>

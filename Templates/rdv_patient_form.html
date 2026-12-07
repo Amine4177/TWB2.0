@@ -1,0 +1,15 @@
+<h1>Modifier le rendez-vous</h1>
+
+<p>
+    Patient : {{ rdv.patient.first_name }} {{ rdv.patient.last_name }} ({{ rdv.patient.username }})<br>
+    Docteur : Dr. {{ rdv.doctor.first_name }} {{ rdv.doctor.last_name }} ({{ rdv.doctor.username }})<br>
+    Motif : {{ rdv.reason }}
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+</form>
+
+<a href="{% url 'listeRendezvous' rdv.patient_id %}">Retour aux rendez-vous du patient</a>

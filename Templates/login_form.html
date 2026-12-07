@@ -1,0 +1,28 @@
+<h1>Connexion</h1>
+
+{% if form.errors %}
+    <p style="color: red;">Nom d'utilisateur ou mot de passe incorrect.</p>
+{% endif %}
+
+{% if next %}
+    {% if user.is_authenticated %}
+        <p>Vous n'avez pas accès à cette page.</p>
+    {% else %}
+        <p>Veuillez vous connecter pour accéder à cette page.</p>
+    {% endif %}
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+    {% csrf_token %}
+    <p>
+        <label for="{{ form.username.id_for_label }}">Nom d'utilisateur :</label>
+        {{ form.username }}
+    </p>
+    <p>
+        <label for="{{ form.password.id_for_label }}">Mot de passe :</label>
+        {{ form.password }}
+    </p>
+    <!-- Après connexion, retour vers la page demandée (sinon LOGIN_REDIRECT_URL) -->
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Se connecter</button>
+</form>
